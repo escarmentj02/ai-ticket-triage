@@ -1,1 +1,8 @@
-
+[
+  {"label":"billing", "text":"I was charged twice for my subscription"},
+  {"label":"billing", "text":"My card payment was declined"},
+  {"label":"access", "text":"I cannot reset my password"},
+  {"label":"access", "text":"The login code never arrived"},
+  {"label":"technical", "text":"The mobile app crashes when I upload a photo"},
+  {"label":"technical", "text":"The dashboard is slow and shows an error"}
+]
