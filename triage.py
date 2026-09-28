@@ -39,7 +39,7 @@ class TicketTriageModel:
                 if self.words[label][term]:
                     contributions.append((term, round(contribution, 3)))
             scores[label] = score
-            evidence[label] = sorted(contributions, key=lambda item: item[1])[:3]
+            evidence[label] = sorted(contributions, key=lambda item: item[1], reverse=True)[:3]
         winner = max(scores, key=scores.get)
         return {"queue": winner, "confidence": round(self._confidence(scores, winner), 3), "evidence": evidence[winner]}
 

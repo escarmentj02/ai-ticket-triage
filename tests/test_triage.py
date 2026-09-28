@@ -7,3 +7,8 @@ class TriageTests(unittest.TestCase):
         result = load_model().predict("my card was declined at checkout")
         self.assertEqual(result["queue"], "billing")
         self.assertGreater(result["confidence"], 0)
+
+    def test_evidence_lists_the_strongest_matching_terms_first(self):
+        result = load_model().predict("my card was declined at checkout")
+        contributions = [score for _, score in result["evidence"]]
+        self.assertEqual(contributions, sorted(contributions, reverse=True))
