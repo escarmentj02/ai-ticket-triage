@@ -1,5 +1,5 @@
 import unittest
-from triage import load_model
+from triage import TicketTriageModel, load_model
 
 
 class TriageTests(unittest.TestCase):
@@ -12,3 +12,7 @@ class TriageTests(unittest.TestCase):
         result = load_model().predict("my card was declined at checkout")
         contributions = [score for _, score in result["evidence"]]
         self.assertEqual(contributions, sorted(contributions, reverse=True))
+
+    def test_fit_requires_labeled_tickets(self):
+        with self.assertRaisesRegex(ValueError, "at least one labeled ticket"):
+            TicketTriageModel().fit([])

@@ -12,6 +12,8 @@ def tokens(text):
 
 class TicketTriageModel:
     def fit(self, rows):
+        if not rows:
+            raise ValueError("at least one labeled ticket is required")
         self.labels = Counter(row["label"] for row in rows)
         self.words = defaultdict(Counter)
         self.totals = Counter()
