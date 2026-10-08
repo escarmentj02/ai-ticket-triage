@@ -28,6 +28,8 @@ class TicketTriageModel:
 
     def predict(self, text):
         terms = tokens(text)
+        if not terms:
+            raise ValueError("ticket text must include at least one word")
         total_rows = sum(self.labels.values())
         scores = {}
         evidence = {}

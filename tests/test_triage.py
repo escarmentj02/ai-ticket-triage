@@ -16,3 +16,7 @@ class TriageTests(unittest.TestCase):
     def test_fit_requires_labeled_tickets(self):
         with self.assertRaisesRegex(ValueError, "at least one labeled ticket"):
             TicketTriageModel().fit([])
+
+    def test_prediction_requires_ticket_text(self):
+        with self.assertRaisesRegex(ValueError, "ticket text must include"):
+            load_model().predict("...")
