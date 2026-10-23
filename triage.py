@@ -27,6 +27,8 @@ class TicketTriageModel:
         return self
 
     def predict(self, text):
+        if not isinstance(text, str):
+            raise ValueError("ticket text must be a string")
         terms = tokens(text)
         if not terms:
             raise ValueError("ticket text must include at least one word")

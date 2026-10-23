@@ -20,3 +20,7 @@ class TriageTests(unittest.TestCase):
     def test_prediction_requires_ticket_text(self):
         with self.assertRaisesRegex(ValueError, "ticket text must include"):
             load_model().predict("...")
+
+    def test_prediction_requires_string_ticket_text(self):
+        with self.assertRaisesRegex(ValueError, "ticket text must be a string"):
+            load_model().predict(None)
