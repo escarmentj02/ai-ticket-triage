@@ -68,4 +68,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--text", required=True)
     args = parser.parse_args()
-    print(json.dumps(load_model().predict(args.text), indent=2))
+    try:
+        result = load_model().predict(args.text)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    print(json.dumps(result, indent=2))
