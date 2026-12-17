@@ -24,6 +24,8 @@ class TicketTriageModel:
             self.words[label].update(terms)
             self.totals[label] += len(terms)
             self.vocabulary.update(terms)
+        if not self.vocabulary:
+            raise ValueError("training tickets must contain at least one word")
         return self
 
     def predict(self, text):
